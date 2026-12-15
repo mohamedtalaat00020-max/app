@@ -12,17 +12,91 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Organize flat files into Android project structure
+        run: |
+          mkdir -p app/src/main/java/com/app/recorder
+          mkdir -p app/src/main/res/layout
+          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/xml
+
+          # Move Kotlin/Java source files
+          for f in *.kt *.java; do
+            if [ -f "$f" ]; then
+              PKG=$(grep -m 1 "^package " "$f" | awk '{print $2}' | tr -d '\r;')
+              if [ -n "$PKG" ]; then
+                PKG_PATH=$(echo "$PKG" | tr '.' '/')
+                mkdir -p "app/src/main/java/$PKG_PATH"
+                mv "$f" "app/src/main/java/$PKG_PATH/"
+              else
+                mv "$f" app/src/main/java/com/app/recorder/
+              fi
+            fi
+          done
+
+          # Move Manifest and Properties
+          [ -f "AndroidManifest.xml" ] && mv AndroidManifest.xml app/src/main/
+          [ -f "gradle.properties" ] || echo "org.gradle.jvmargs=-Xmx2048m" > gradle.properties
+          echo "android.useAndroidX=true" >> gradle.properties
+
+          # Move XML resources to appropriate folders
+          for f in *.xml; do
+            [ -f "$f" ] || continue
+            if [[ "$f" == activity_* || "$f" == item_* || "$f" == fragment_* ]]; then
+              mv "$f" app/src/main/res/layout/
+            elif [[ "$f" == colors.xml || "$f" == strings.xml || "$f" == themes.xml || "$f" == styles.xml ]]; then
+              mv "$f" app/src/main/res/values/
+            elif [[ "$f" == file_paths.xml || "$f" == backup_rules.xml || "$f" == data_extraction_rules.xml ]]; then
+              mv "$f" app/src/main/res/xml/
+            else
+              mv "$f" app/src/main/res/drawable/
+            fi
+          done
+
+          # Setup Gradle files
+          if [ -f "build.gradle.kts" ]; then
+            mv build.gradle.kts app/build.gradle.kts
+          fi
+
+          cat << 'EOF' > settings.gradle.kts
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "App"
+          include(":app")
+          EOF
+
+          cat << 'EOF' > build.gradle.kts
+          plugins {
+              id("com.android.application") version "8.2.2" apply false
+              id("org.jetbrains.kotlin.android") version "1.9.22" apply false
+          }
+          EOF
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.4'
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
