@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مسجّل المكالمات</string>
+
+    <string name="status_idle">متوقف</string>
+    <string name="status_monitoring">مراقبة المكالمات نشطة — جاهز للتسجيل عند بدء المكالمة</string>
+    <string name="status_recording_call">جارٍ تسجيل المكالمة…</string>
+    <string name="status_recording_bt">جارٍ التسجيل عبر سماعة البلوتوث…</string>
+
+    <string name="btn_start_monitoring">بدء مراقبة المكالمات</string>
+    <string name="btn_stop_monitoring">إيقاف مراقبة المكالمات</string>
+    <string name="btn_start_bt">بدء التسجيل عبر سماعة البلوتوث</string>
+    <string name="btn_stop_bt">إيقاف تسجيل البلوتوث</string>
+
+    <string name="hint_call_quality">ملاحظة: أندرويد 10 فما فوق يقيّد تسجيل صوت الطرف الآخر في المكالمات. للحصول على تسجيل أوضح فعّل مكبّر الصوت أثناء المكالمة.</string>
+
+    <string name="recordings_title">التسجيلات</string>
+    <string name="recordings_empty">لا توجد تسجيلات بعد</string>
+    <string name="type_call">مكالمة</string>
+    <string name="type_bluetooth">بلوتوث</string>
+    <string name="type_other">تسجيل</string>
+    <string name="cd_play">تشغيل</string>
+    <string name="cd_stop">إيقاف التشغيل</string>
+    <string name="cd_share">مشاركة</string>
+    <string name="cd_delete">حذف</string>
+
+    <string name="consent_title">إشعار قانوني مهم</string>
+    <string name="consent_message">تسجيل المكالمات والأصوات قد يخضع لقوانين الخصوصية في بلدك، وقد يستلزم إبلاغ الأطراف الأخرى والحصول على موافقتهم قبل التسجيل.\n\nيعرض التطبيق إشعاراً دائماً أثناء عمله، وتُحفظ التسجيلات داخل التطبيق فقط على جهازك.\n\nباستخدامك التطبيق فأنت تتحمل مسؤولية الالتزام بالأنظمة المعمول بها.</string>
+    <string name="consent_accept">أوافق وأتحمل المسؤولية</string>
+    <string name="consent_decline">إلغاء</string>
+
+    <string name="perm_denied_title">الصلاحيات مطلوبة</string>
+    <string name="perm_denied_message">لا يمكن تشغيل هذه الميزة دون الصلاحيات المطلوبة (الميكروفون، حالة الهاتف، البلوتوث). يمكنك منحها من إعدادات التطبيق.</string>
+    <string name="open_settings">فتح الإعدادات</string>
+    <string name="cancel">إلغاء</string>
+
+    <string name="delete_title">حذف التسجيل</string>
+    <string name="delete_message">هل تريد حذف هذا التسجيل نهائياً؟</string>
+    <string name="delete">حذف</string>
+
+    <string name="msg_play_failed">تعذر تشغيل الملف</string>
+    <string name="msg_share_failed">تعذرت مشاركة الملف</string>
+    <string name="msg_delete_failed">تعذر حذف الملف</string>
+    <string name="msg_start_failed">تعذر تشغيل الخدمة، تأكد من الصلاحيات وأعد المحاولة</string>
+    <string name="share_chooser">مشاركة التسجيل</string>
+
+    <string name="notif_channel_name">خدمة تسجيل المكالمات</string>
+    <string name="notif_title">مسجّل المكالمات يعمل</string>
+    <string name="notif_text_monitoring">مراقبة المكالمات نشطة — جاهز للتسجيل</string>
+    <string name="notif_text_recording_call">جارٍ تسجيل المكالمة</string>
+    <string name="notif_text_recording_bt">جارٍ التسجيل عبر البلوتوث</string>
+    <string name="notif_text_starting">جارٍ التشغيل…</string>
+    <string name="notif_action_stop">إيقاف</string>
+
+    <string name="err_no_audio_permission">صلاحية الميكروفون غير ممنوحة</string>
+    <string name="err_no_phone_permission">صلاحية حالة الهاتف غير ممنوحة</string>
+    <string name="err_no_bt_permission">صلاحية البلوتوث غير ممنوحة</string>
+    <string name="err_low_storage">مساحة التخزين غير كافية للتسجيل</string>
+    <string name="err_busy_bt">أوقف تسجيل البلوتوث أولاً</string>
+    <string name="err_busy_monitor">أوقف مراقبة المكالمات أولاً</string>
+    <string name="err_call_record_failed">تعذر بدء تسجيل المكالمة</string>
+    <string name="err_listener_failed">تعذر مراقبة حالة المكالمات</string>
+    <string name="err_bt_start_failed">تعذر بدء تسجيل البلوتوث</string>
+    <string name="err_bt_no_device">لم يتم العثور على سماعة بلوتوث متصلة. قم بتوصيل السماعة ثم أعد المحاولة</string>
+    <string name="err_bt_init">تعذرت تهيئة مسجل الصوت</string>
+    <string name="err_bt_already">تسجيل البلوتوث يعمل بالفعل</string>
+    <string name="err_bt_write">توقف التسجيل بسبب خطأ في القراءة أو الكتابة</string>
+    <string name="info_saved">تم حفظ التسجيل</string>
+    <string name="info_empty_discarded">لم يُسجَّل أي صوت، تم تجاهل الملف</string>
+</resources>

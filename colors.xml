@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#1565C0</color>
+    <color name="status_idle">#9E9E9E</color>
+    <color name="status_monitoring">#2E7D32</color>
+    <color name="status_recording">#C62828</color>
+</resources>
